@@ -1,66 +1,47 @@
-import Image from "next/image";
 import styles from "./page.module.css";
+
+function Section({ id, title, children, alt }) {
+  return (
+    <section id={id} className={`${styles.section} ${alt ? styles.alt : ""}`}>
+      <div className={styles.container}>
+        <h2 className={styles.sectionTitle}>{title}</h2>
+        {children}
+      </div>
+    </section>
+  );
+}
 
 export default function Home() {
   return (
     <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.js file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+      <header className={styles.hero}>
+        <div className={styles.container}>
+          <h1 className={styles.name}>Joseph Kunzler</h1>
+          <p className={styles.tagline}>Developer &amp; Builder</p>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </header>
+
+      <Section id="about" title="About">
+        <p className={styles.text}>
+          I&apos;m Joseph — a developer who enjoys building things for the web.
+          This is my little corner of the internet where I share what I&apos;m
+          working on and thinking about.
+        </p>
+      </Section>
+
+      <Section id="blog" title="Blog" alt>
+        <p className={styles.text}>Coming soon. Stay tuned.</p>
+      </Section>
+
+      <Section id="photos" title="Photos">
+        <p className={styles.text}>Coming soon.</p>
+      </Section>
+
+      <footer className={styles.footer}>
+        <div className={styles.container}>
+          <p>&copy; {new Date().getFullYear()} Joseph Kunzler</p>
         </div>
-      </main>
+      </footer>
     </div>
   );
 }
